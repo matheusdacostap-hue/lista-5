@@ -1,0 +1,27 @@
+
+def suavizar(funcao, lista):
+
+    if len(lista) < 3:
+        return lista[:]
+    
+
+    resultado = [lista[0]]
+    
+   
+    for i in range(1, len(lista) - 1):
+  
+        novo_valor = funcao(lista[i-1], lista[i], lista[i+1])
+        
+
+        resultado.append(round(novo_valor, 3))
+        
+   
+    resultado.append(lista[-1])
+    
+    return resultado
+def media(a, b, c):
+    return (a + b + c) / 3
+n = list(map(float, input().split()))
+print(suavizar(media, n))
+
+

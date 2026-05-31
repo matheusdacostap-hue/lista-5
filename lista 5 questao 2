@@ -1,0 +1,29 @@
+
+def soma_bignum(s1, s2, i=0, vaium=0):
+    s1 = s1[::-1]
+    s2 = s2[::-1]
+    resultado = []
+
+    while i < len(s1) or i < len(s2) or vaium:
+        if i < len(s1):
+            d1 = int(s1[i])
+        else:
+            d1 = 0
+
+        if i < len(s2):
+            d2 = int(s2[i])
+        else:
+            d2 = 0
+
+        soma_total = d1 + d2 + vaium
+        resultado.append(str(soma_total % 10))
+        vaium = soma_total // 10
+        i += 1
+
+    return ''.join(resultado[::-1]).lstrip('0') or '0'
+
+
+num1, num2 = input().split()
+print(soma_bignum(num1, num2)[::-1])
+
+
